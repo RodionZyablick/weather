@@ -1,0 +1,960 @@
+/* Переменные для цветовой схемы (Светлая тема по умолчанию) */
+:root {
+    --bg-start: #e0e0e0;
+    --bg-end: #c0c0c0;
+    --text-color: #333;
+    --card-bg: rgba(255, 255, 255, 0.8);
+    --card-border: rgba(255, 255, 255, 0.5);
+    --input-bg: rgba(255, 255, 255, 0.95);
+    --input-placeholder: #999;
+    --button-bg: #333;
+    --button-text: white;
+    --button-hover-bg: #555;
+    --unit-toggle-bg: rgba(0, 0, 0, 0.05);
+    --unit-toggle-label-color: #666;
+    --unit-toggle-active-bg: #333;
+    --unit-toggle-active-text: white;
+    --unit-toggle-hover-bg: rgba(0, 0, 0, 0.1);
+    --subtitle-color: #555;
+    --label-color: #666;
+    --detail-value-color: #333;
+    --divider-color: rgba(0, 0, 0, 0.1);
+    --forecast-item-bg: rgba(0, 0, 0, 0.05);
+    --forecast-item-hover-bg: rgba(0, 0, 0, 0.08);
+    --loader-bg: rgba(0, 0, 0, 0.2);
+    --loader-spinner-border: rgba(255, 255, 255, 0.4);
+    --loader-spinner-border-top: #fff;
+    --shadow-light: rgba(0, 0, 0, 0.1);
+    --shadow-medium: rgba(0, 0, 0, 0.2);
+    --shadow-strong: rgba(0, 0, 0, 0.3);
+    --error-message-color: #d8000c;
+
+    /* Цвета для кнопок истории поиска/избранных */
+    --saved-city-button-bg: rgba(0, 0, 0, 0.07);
+    --saved-city-button-hover-bg: rgba(0, 0, 0, 0.12);
+    --saved-city-button-text: #444;
+    --saved-city-remove-button: #e74c3c;
+
+    /* НОВЫЕ ПЕРЕМЕННЫЕ ДЛЯ ФОНОВЫХ ЦВЕТОВ (дождь/гроза) */
+    --rain-bg-start: #808B96;   /* Светло-серый */
+    --rain-bg-end: #566573;     /* Темно-серый */
+    --thunderstorm-bg-start: #5D6D7E; /* Более темный серый для грозы */
+    --thunderstorm-bg-end: #34495E;   /* Почти черный для грозы */
+}
+
+/* Темная тема */
+body.dark-theme {
+    --bg-start: #1a1a1a;
+    --bg-end: #000000;
+    --text-color: #f0f0f0;
+    --card-bg: rgba(0, 0, 0, 0.7);
+    --card-border: rgba(255, 255, 255, 0.1);
+    --input-bg: rgba(50, 50, 50, 0.9);
+    --input-placeholder: #aaa;
+    --button-bg: #555;
+    --button-text: white;
+    --button-hover-bg: #777;
+    --unit-toggle-bg: rgba(255, 255, 255, 0.05);
+    --unit-toggle-label-color: #ccc;
+    --unit-toggle-active-bg: #eee;
+    --unit-toggle-active-text: #333;
+    --unit-toggle-hover-bg: rgba(255, 255, 255, 0.1);
+    --subtitle-color: #ccc;
+    --label-color: #bbb;
+    --detail-value-color: #f0f0f0;
+    --divider-color: rgba(255, 255, 255, 0.1);
+    --forecast-item-bg: rgba(255, 255, 255, 0.05);
+    --forecast-item-hover-bg: rgba(255, 255, 255, 0.08);
+    --loader-bg: rgba(255, 255, 255, 0.1);
+    --loader-spinner-border: rgba(0, 0, 0, 0.4);
+    --loader-spinner-border-top: #333;
+    --shadow-light: rgba(0, 0, 0, 0.3);
+    --shadow-medium: rgba(0, 0, 0, 0.4);
+    --shadow-strong: rgba(0, 0, 0, 0.5);
+
+    /* Цвета для кнопок истории поиска/избранных в темной теме */
+    --saved-city-button-bg: rgba(255, 255, 255, 0.07);
+    --saved-city-button-hover-bg: rgba(255, 255, 255, 0.12);
+    --saved-city-button-text: #ddd;
+    --saved-city-remove-button: #c0392b;
+
+    /* НОВЫЕ ПЕРЕМЕННЫЕ ДЛЯ ФОНОВЫХ ЦВЕТОВ В ТЕМНОЙ ТЕМЕ */
+    --rain-bg-start: #34495E;   /* Темно-серый для дождя в темной теме */
+    --rain-bg-end: #2C3E50;     /* Еще темнее */
+    --thunderstorm-bg-start: #212F3C; /* Очень темный для грозы в темной теме */
+    --thunderstorm-bg-end: #17202A;   /* Почти черный */
+}
+
+/* Общие стили */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    /* Основной фон берется из переменных --bg-start/end, но будет переопределен погодными классами */
+    background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-end) 100%);
+    color: var(--text-color);
+    overflow: hidden;
+    transition: background-color 1s ease, color 0.5s ease; /* Добавляем transition для background-color */
+    position: relative;
+    background-size: 200% 200%;
+    animation: gradientShift 10s ease infinite alternate;
+    perspective: 1000px; /* Создаем перспективу для 3D-эффекта параллакса */
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
+
+/* Динамический фон - контейнер для анимаций */
+.background-animation {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    overflow: hidden;
+    transition: opacity 1s ease-in-out; /* Убедитесь, что это есть */
+    pointer-events: none; /* Важно, чтобы анимации не мешали взаимодействию */
+}
+
+/* Общие стили для анимированных элементов (облака, солнце, снежинки, капли, молнии, туман) */
+.animated-element {
+    position: absolute;
+    opacity: 0; /* Изначально скрыты */
+    animation-fill-mode: forwards;
+}
+
+/* --- Анимации и элементы фона --- */
+
+/* Солнце (SVG) */
+.sun-svg {
+    position: absolute;
+    top: 10%;
+    right: 10%;
+    width: 150px;
+    height: 150px;
+    animation: pulsateSun 3s infinite alternate ease-in-out, fadeIn 1s ease-out forwards;
+    filter: drop-shadow(0 0 20px rgba(255, 223, 0, 0.8));
+}
+.sun-svg svg {
+    width: 100%;
+    height: 100%;
+}
+.sun-svg path {
+    fill: #FFDF00;
+    stroke: #FFD700;
+}
+@keyframes pulsateSun {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.05); }
+}
+
+/* Облака (улучшенные CSS формы) */
+.cloud-shape {
+    background: linear-gradient(to top, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.8));
+    border-radius: 50px;
+    position: relative;
+    filter: drop-shadow(0 8px 15px var(--shadow-light));
+    animation: moveCloud 25s linear infinite;
+}
+.cloud-shape::before,
+.cloud-shape::after {
+    content: '';
+    position: absolute;
+    background: inherit;
+    border-radius: 50%;
+}
+.cloud-shape:nth-child(1) { width: 120px; height: 70px; top: 10%; left: -150px; animation-duration: 30s; }
+.cloud-shape:nth-child(1)::before { width: 60px; height: 60px; top: -20px; left: 30px; }
+.cloud-shape:nth-child(1)::after { width: 80px; height: 80px; top: -30px; left: 60px; }
+
+.cloud-shape:nth-child(2) { width: 180px; height: 90px; top: 25%; left: -200px; animation-duration: 40s; animation-delay: 5s; }
+.cloud-shape:nth-child(2)::before { width: 90px; height: 90px; top: -40px; left: 50px; }
+.cloud-shape:nth-child(2)::after { width: 120px; height: 120px; top: -50px; left: 100px; }
+
+.cloud-shape:nth-child(3) { width: 90px; height: 50px; top: 35%; left: -120px; animation-duration: 25s; animation-delay: 10s; }
+.cloud-shape:nth-child(3)::before { width: 45px; height: 45px; top: -15px; left: 20px; }
+.cloud-shape:nth-child(3)::after { width: 60px; height: 60px; top: -25px; left: 40px; }
+
+@keyframes moveCloud {
+    0% { transform: translateX(-20%); opacity: 0.9; }
+    100% { transform: translateX(120vw); opacity: 0.9; }
+}
+
+/* Дождь (покрашенные капли) */
+.rain-drop {
+    /* Обновленные цвета для капель, чтобы они были более заметными на темно-сером фоне */
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.8), rgba(200, 200, 200, 0.8));
+    width: 2px;
+    height: 15px;
+    border-radius: 50%;
+    animation: fallRain 1s linear infinite;
+    transform-origin: bottom;
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.5)); /* Небольшая тень для заметности */
+}
+@keyframes fallRain {
+    0% { transform: translateY(-10vh) translateX(0) rotate(15deg); opacity: 0; }
+    30% { opacity: 1; }
+    100% { transform: translateY(100vh) translateX(20px) rotate(15deg); opacity: 0; }
+}
+
+/* Снежинки */
+.snowflake {
+    background-color: rgba(255, 255, 255, 0.9);
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+    animation: fallSnow 10s linear infinite;
+}
+@keyframes fallSnow {
+    0% { transform: translateY(-10vh) translateX(0); opacity: 0.9; }
+    100% { transform: translateY(100vh) translateX(50px); opacity: 0.9; }
+}
+
+/* Звезды (ночь) */
+.star {
+    background-color: #fff;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    box-shadow: 0 0 6px #fff;
+    animation: twinkle 4s ease-in-out infinite alternate;
+}
+@keyframes twinkle {
+    0%, 100% { opacity: 0.9; }
+    50% { opacity: 0.3; }
+}
+
+/* Молния (для грозы) */
+.lightning-flash {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-top: 80px solid rgba(255, 255, 0, 0.9);
+    filter: drop-shadow(0 0 15px rgba(255, 255, 0, 0.9));
+    animation: strikeLightning 0.8s ease-in-out forwards;
+    transform-origin: top center;
+    opacity: 0;
+}
+@keyframes strikeLightning {
+    0% { opacity: 0; transform: scaleY(0); }
+    10% { opacity: 1; transform: scaleY(1) rotate(5deg); }
+    20% { transform: scaleY(0.8) rotate(-5deg); }
+    30% { transform: scaleY(1.2) rotate(3deg); }
+    40% { opacity: 0; transform: scaleY(0); }
+    100% { opacity: 0; transform: scaleY(0); }
+}
+
+/* Туман / Дымка */
+.fog-element {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    filter: blur(15px);
+    animation: moveFog 30s linear infinite alternate;
+}
+.fog-element:nth-child(1) { width: 300px; height: 150px; top: 70%; left: -100px; animation-delay: 0s; }
+.fog-element:nth-child(2) { width: 400px; height: 200px; top: 80%; left: 50%; animation-delay: 10s; transform: translateX(-50%); }
+.fog-element:nth-child(3) { width: 250px; height: 120px; top: 60%; left: 80%; animation-delay: 5s; }
+@keyframes moveFog {
+    0% { transform: translateX(0); opacity: 0.7; }
+    100% { transform: translateX(50px); opacity: 0.9; }
+}
+
+/* --- Управление видимостью анимаций через классы на body (обновлено) --- */
+body.clear-sky { background: linear-gradient(135deg, #FFD700, #FFEA00); }
+body.clear-sky .sun-svg { opacity: 1; }
+
+body.clouds { background: linear-gradient(135deg, #A9A9A9, #696969); }
+body.clouds .cloud-shape { opacity: 1; }
+
+/* ОБНОВЛЕННЫЕ СТИЛИ ДЛЯ ДОЖДЯ */
+body.rain { background: linear-gradient(135deg, var(--rain-bg-start), var(--rain-bg-end)); }
+body.rain .rain-drop { opacity: 1; }
+
+body.snow { background: linear-gradient(135deg, #D3D3D3, #A9A9A9); }
+body.snow .snowflake { opacity: 1; }
+
+/* ОБНОВЛЕННЫЕ СТИЛИ ДЛЯ ГРОЗЫ */
+body.thunderstorm { background: linear-gradient(135deg, var(--thunderstorm-bg-start), var(--thunderstorm-bg-end)); }
+body.thunderstorm .rain-drop { opacity: 1; } /* Дождь при грозе */
+body.thunderstorm .lightning-flash { opacity: 1; animation-delay: 0s; } /* Молнии при грозе */
+
+
+body.night { background: linear-gradient(135deg, #1A2A4C, #000000); }
+body.night .star { opacity: 1; }
+
+body.mist, body.haze, body.fog, body.smoke, body.dust, body.sand, body.ash, body.squall, body.tornado {
+    background: linear-gradient(135deg, #B0C4DE, #E0E0E0); /* Исходный фон для тумана */
+}
+body.mist .fog-element, body.haze .fog-element, body.fog .fog-element, body.smoke .fog-element,
+body.dust .fog-element, body.sand .fog-element, body.ash .fog-element, body.squall .fog-element, body.tornado .fog-element { opacity: 1; }
+
+/* --- Основные стили приложения --- */
+.weather-app {
+    background-color: var(--card-bg);
+    border-radius: 30px;
+    box-shadow: 0 25px 60px var(--shadow-medium);
+    padding: 30px 40px;
+    text-align: center;
+    width: 480px;
+    max-width: 95%;
+    position: relative;
+    z-index: 1;
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--card-border);
+    animation: fadeIn 0.8s ease-out;
+    color: var(--text-color);
+    box-sizing: border-box; /* Важно для корректных отступов */
+    transform-style: preserve-3d; /* Позволяет дочерним элементам быть в 3D для параллакса */
+    transition: transform 0.2s ease-out, box-shadow 0.3s ease; /* Добавляем переход для transform */
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Кнопка переключения темы */
+.theme-toggle-button {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: var(--button-bg);
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 3px 8px var(--shadow-light);
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    z-index: 10;
+}
+
+.theme-toggle-button:hover {
+    background-color: var(--button-hover-bg);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px var(--shadow-medium);
+}
+
+.theme-toggle-button .icon {
+    width: 20px;
+    height: 20px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    transition: background-image 0.3s ease;
+}
+
+/* Иконка для светлой темы (солнце) */
+body:not(.dark-theme) .theme-toggle-button .icon {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/><path d="M12 7h-2v3H7v2h3v2h2v-2h3v-2h-3V7z"/></svg>');
+}
+
+/* Иконка для темной темы (луна) */
+body.dark-theme .theme-toggle-button .icon {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white"><path d="M12 3a9 9 0 0 0 9 9 9 9 0 0 1-9-9zm0-2a10 10 0 0 0-9 9 9 9 0 0 0 9 9 10 10 0 0 0 9-9 10 10 0 0 0-9-9z"/></svg>');
+}
+
+
+.header {
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    align-items: center;
+}
+
+#city-input {
+    padding: 15px 20px;
+    border: none;
+    border-radius: 15px;
+    font-size: 1.1em;
+    flex-grow: 1;
+    background-color: var(--input-bg);
+    color: var(--text-color);
+    outline: none;
+    box-shadow: inset 0 3px 6px var(--shadow-light);
+    transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#city-input::placeholder {
+    color: var(--input-placeholder);
+}
+
+#search-button, #current-location-button {
+    padding: 15px 20px;
+    background-color: var(--button-bg);
+    color: var(--button-text);
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 1.1em;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    outline: none;
+    box-shadow: 0 5px 12px var(--shadow-medium);
+}
+
+#search-button:hover, #current-location-button:hover {
+    background-color: var(--button-hover-bg);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px var(--shadow-strong);
+}
+
+/* Секция истории поиска / избранных городов */
+.saved-cities-container {
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    max-height: 120px; /* Ограничиваем высоту, чтобы не занимало много места */
+    overflow-y: auto; /* Добавляем прокрутку, если городов много */
+    padding: 5px 0;
+    -webkit-overflow-scrolling: touch; /* Для плавной прокрутки на iOS */
+    scrollbar-width: thin; /* Firefox */
+    scrollbar-color: var(--unit-toggle-hover-bg) transparent; /* Firefox */
+}
+/* Стилизация скроллбара для WebKit (Chrome, Safari) */
+.saved-cities-container::-webkit-scrollbar {
+    width: 6px;
+}
+.saved-cities-container::-webkit-scrollbar-track {
+    background: transparent;
+}
+.saved-cities-container::-webkit-scrollbar-thumb {
+    background-color: var(--unit-toggle-hover-bg);
+    border-radius: 3px;
+}
+
+
+.saved-city-item {
+    display: flex;
+    align-items: center;
+    background-color: var(--saved-city-button-bg);
+    border-radius: 10px;
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 2px 5px var(--shadow-light);
+}
+
+.saved-city-item:hover {
+    background-color: var(--saved-city-button-hover-bg);
+    transform: translateY(-2px);
+}
+
+.saved-city-name {
+    color: var(--saved-city-button-text);
+    font-size: 0.9em;
+    font-weight: 500;
+    margin-right: 8px;
+}
+
+.remove-city-button {
+    background: none;
+    border: none;
+    color: var(--saved-city-remove-button);
+    font-size: 1.2em;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+    transition: color 0.3s ease;
+    opacity: 0.8;
+}
+
+.remove-city-button:hover {
+    /* Это не чистый CSS, а функция SASS/LESS. В чистом CSS можно использовать фиксированное значение */
+    /* color: darken(var(--saved-city-remove-button), 10%); */
+    color: #c0392b; /* Более темный оттенок для светлой темы */
+    opacity: 1;
+}
+
+body.dark-theme .remove-city-button:hover {
+    color: #a0392b; /* Более темный оттенок для темной темы */
+}
+
+/* Стили для переключателя единиц */
+.unit-toggle {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 25px;
+    background-color: var(--unit-toggle-bg);
+    border-radius: 15px;
+    padding: 6px;
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: inset 0 1px 3px var(--shadow-light);
+    transition: background-color 0.3s ease;
+}
+
+.unit-toggle input[type="radio"] {
+    display: none;
+}
+
+.unit-toggle label {
+    padding: 10px 18px;
+    cursor: pointer;
+    border-radius: 12px;
+    transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+    font-weight: 600;
+    color: var(--unit-toggle-label-color);
+    font-size: 0.95em;
+}
+
+.unit-toggle input[type="radio"]:checked + label {
+    background-color: var(--unit-toggle-active-bg);
+    color: var(--unit-toggle-active-text);
+    box-shadow: 0 3px 8px var(--shadow-light);
+}
+
+.unit-toggle label:hover {
+    background-color: var(--unit-toggle-hover-bg);
+    color: var(--text-color);
+}
+
+
+.main-info {
+    margin-bottom: 35px;
+}
+
+#city-name {
+    font-size: 3em;
+    margin-bottom: 12px;
+    color: var(--text-color);
+    text-shadow: 1px 1px 3px var(--shadow-light);
+}
+
+.temperature {
+    font-size: 6em;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 8px;
+    text-shadow: 2px 2px 5px var(--shadow-light);
+}
+
+.description {
+    font-size: 1.5em;
+    color: var(--subtitle-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.05);
+    margin-bottom: 12px;
+}
+
+#weather-icon {
+    width: 75px;
+    height: 75px;
+}
+
+#last-updated {
+    font-size: 0.9em;
+    color: var(--label-color);
+    margin-top: 5px;
+}
+
+/* Секция почасового прогноза */
+.hourly-forecast-section {
+    margin-top: 35px;
+    padding-top: 25px;
+    border-top: 1px solid var(--divider-color);
+    margin-bottom: 35px; /* Отступ от следующего блока */
+}
+
+.hourly-forecast-section h3,
+.weekly-forecast h3 {
+    font-size: 2em;
+    color: var(--text-color);
+    margin-bottom: 20px;
+    text-shadow: none;
+}
+
+.hourly-forecast-container {
+    display: flex;
+    overflow-x: auto; /* Позволяем горизонтальную прокрутку */
+    gap: 15px;
+    padding-bottom: 15px; /* Для скроллбара */
+    scrollbar-width: thin; /* Firefox */
+    scrollbar-color: var(--unit-toggle-hover-bg) transparent; /* Firefox */
+    -webkit-overflow-scrolling: touch; /* Для плавной прокрутки на iOS */
+}
+/* Стилизация скроллбара для WebKit (Chrome, Safari) */
+.hourly-forecast-container::-webkit-scrollbar {
+    height: 8px;
+}
+.hourly-forecast-container::-webkit-scrollbar-track {
+    background: transparent;
+}
+.hourly-forecast-container::-webkit-scrollbar-thumb {
+    background-color: var(--unit-toggle-hover-bg);
+    border-radius: 4px;
+}
+
+
+.hourly-forecast-item {
+    flex-shrink: 0; /* Не сжимать элементы */
+    width: 90px; /* Фиксированная ширина */
+    background-color: var(--forecast-item-bg);
+    border-radius: 20px;
+    padding: 15px 10px;
+    box-shadow: 0 8px 20px var(--shadow-light);
+    transition: transform 0.3s ease, background-color 0.3s ease;
+    text-align: center;
+    color: var(--text-color);
+    cursor: pointer;
+}
+
+.hourly-forecast-item:hover {
+    transform: translateY(-5px) scale(1.03);
+    background-color: var(--forecast-item-hover-bg);
+}
+
+.hourly-forecast-item .time {
+    font-size: 0.9em;
+    color: var(--label-color);
+    margin-bottom: 8px;
+}
+
+.hourly-forecast-item img {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 5px;
+}
+
+.hourly-forecast-item .temp {
+    font-size: 1.3em;
+    font-weight: 600;
+    color: var(--detail-value-color);
+    margin-bottom: 5px;
+}
+
+.hourly-forecast-item .description-small {
+    font-size: 0.8em;
+    color: var(--subtitle-color);
+    white-space: nowrap; /* Чтобы текст не переносился */
+    overflow: hidden; /* Скрываем то, что не помещается */
+    text-overflow: ellipsis; /* Добавляем многоточие */
+}
+
+
+.details-info {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px solid var(--divider-color);
+}
+
+.detail-item {
+    text-align: center;
+    flex: 1 1 120px;
+}
+
+.detail-item .label {
+    font-size: 1em;
+    color: var(--label-color);
+    margin-bottom: 8px;
+}
+
+.detail-item div:not(.label) {
+    font-size: 1.4em;
+    font-weight: 600;
+    color: var(--detail-value-color);
+}
+
+/* Секция прогноза на неделю */
+.weekly-forecast {
+    margin-top: 35px;
+    padding-top: 25px;
+    border-top: 1px solid var(--divider-color);
+}
+
+.forecast-container {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.forecast-item {
+    background-color: var(--forecast-item-bg);
+    border-radius: 20px;
+    padding: 18px 15px;
+    flex: 1 1 calc(33% - 20px);
+    max-width: calc(33% - 20px);
+    box-shadow: 0 8px 20px var(--shadow-light);
+    transition: transform 0.3s ease, background-color 0.3s ease;
+    cursor: pointer;
+    color: var(--text-color);
+}
+
+.forecast-item:hover {
+    transform: translateY(-5px) scale(1.03);
+    background-color: var(--forecast-item-hover-bg);
+}
+
+.forecast-item .date {
+    font-size: 0.95em;
+    color: var(--subtitle-color);
+    margin-bottom: 8px;
+}
+
+.forecast-item .day-temp {
+    font-size: 1.6em;
+    font-weight: 600;
+    color: var(--detail-value-color);
+    margin-bottom: 5px;
+}
+
+.forecast-item .forecast-description {
+    font-size: 0.9em;
+    color: var(--subtitle-color);
+}
+
+.forecast-item img {
+    width: 45px;
+    height: 45px;
+    margin-bottom: 5px;
+}
+
+/* Подсказки (Tooltips) */
+.tooltip {
+    position: relative;
+    cursor: help; /* Курсор подсказывает, что элемент интерактивен */
+}
+
+.tooltip-text {
+    visibility: hidden;
+    width: 120px;
+    background-color: var(--button-bg); /* Цвет фона как у кнопок */
+    color: var(--button-text);
+    text-align: center;
+    border-radius: 6px;
+    padding: 8px 0;
+    position: absolute;
+    z-index: 100; /* Выше всего */
+    bottom: 125%; /* Над элементом */
+    left: 50%;
+    margin-left: -60px; /* Центрируем */
+    opacity: 0;
+    transition: opacity 0.3s, visibility 0.3s;
+    font-size: 0.8em;
+    box-shadow: 0 4px 10px var(--shadow-medium);
+    white-space: nowrap; /* Не переносить текст */
+    padding: 8px 10px; /* Увеличим отступы */
+    width: auto; /* Ширина по контенту */
+    min-width: 120px;
+}
+
+.tooltip-text::after {
+    content: "";
+    position: absolute;
+    top: 100%; /* Стрелка вниз */
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: var(--button-bg) transparent transparent transparent;
+}
+
+.tooltip:hover .tooltip-text {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* Лоадер */
+.loader {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--loader-bg);
+    border-radius: 30px;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    transition: opacity 0.3s ease, background-color 0.3s ease;
+}
+
+.spinner {
+    border: 5px solid var(--loader-spinner-border);
+    border-top: 5px solid var(--loader-spinner-border-top);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.error-message {
+    color: var(--error-message-color);
+    font-weight: 500;
+    margin-top: 15px;
+}
+
+.empty-state-message {
+    color: var(--label-color);
+    font-size: 1.1em;
+    margin-top: 20px;
+}
+
+
+/* Адаптивный дизайн */
+@media (max-width: 768px) {
+    .weather-app {
+        padding: 30px;
+        width: 90%;
+    }
+
+    .main-info .temperature {
+        font-size: 5em;
+    }
+
+    .main-info #city-name {
+        font-size: 2.5em;
+    }
+
+    .forecast-item {
+        flex: 1 1 calc(50% - 20px);
+        max-width: calc(50% - 20px);
+    }
+    .hourly-forecast-item {
+        width: 80px; /* Немного уменьшаем ширину */
+    }
+
+    /* Адаптация для анимаций на мобильных */
+    .sun-svg {
+        width: 100px;
+        height: 100px;
+    }
+    .cloud-shape:nth-child(1) { width: 90px; height: 50px; }
+    .cloud-shape:nth-child(2) { width: 140px; height: 70px; }
+    .cloud-shape:nth-child(3) { width: 70px; height: 40px; }
+    .rain-drop { height: 10px; }
+    .snowflake { width: 3px; height: 3px; }
+    .star { width: 1px; height: 1px; }
+    .lightning-flash { border-top: 60px solid rgba(255, 255, 0, 0.9); }
+    .fog-element:nth-child(1) { width: 200px; height: 100px; }
+    .fog-element:nth-child(2) { width: 300px; height: 150px; }
+    .fog-element:nth-child(3) { width: 180px; height: 90px; }
+}
+
+@media (max-width: 480px) {
+    .weather-app {
+        padding: 25px;
+    }
+
+    .header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    #city-input {
+        margin-bottom: 0;
+    }
+
+    #search-button, #current-location-button {
+        width: 100%;
+        margin-bottom: 5px;
+    }
+    /* Делаем кнопку текущего местоположения более читаемой */
+    #current-location-button {
+        padding: 14px 20px;
+        font-size: 1em; /* Уменьшаем размер шрифта */
+        line-height: 1;
+        /* Если иконка слишком большая, можно регулировать через icon-font-size */
+    }
+
+
+    .unit-toggle {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    .main-info .temperature {
+        font-size: 4em;
+    }
+
+    .main-info #city-name {
+        font-size: 2em;
+    }
+
+    .description {
+        font-size: 1.2em;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    #weather-icon {
+        width: 60px;
+        height: 60px;
+    }
+
+    .details-info {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .detail-item {
+        flex: 1 1 100%;
+    }
+
+    .weekly-forecast h3,
+    .hourly-forecast-section h3 {
+        font-size: 1.8em;
+    }
+
+    .forecast-item {
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
+    .hourly-forecast-container {
+        gap: 10px; /* Меньший зазор */
+    }
+    .hourly-forecast-item {
+        width: 70px; /* Еще меньше ширина для мобильных */
+    }
+    /* Стили для подказок на мобильных, чтобы не выходили за экран */
+    .tooltip-text {
+        left: 0;
+        margin-left: 0;
+        width: 100%;
+        box-sizing: border-box; /* Важно, чтобы padding не увеличивал ширину */
+    }
+    .tooltip-text::after {
+        left: 50%;
+    }
+}
+
+
+/* Стилизация скроллбара для Firefox */
+html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--unit-toggle-hover-bg) transparent;
+}
+body {
+    scrollbar-width: thin;
+    scrollbar-color: var(--unit-toggle-hover-bg) transparent;
+}

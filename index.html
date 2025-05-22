@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Прогноз Погоды</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="https://openweathermap.org/img/wn/04d.png" type="image/png">
+</head>
+<body>
+    <div class="background-animation" id="background-animation"></div>
+
+    <div class="weather-app">
+        <button id="theme-toggle" class="theme-toggle-button" title="Переключить тему">
+            <span class="icon"></span>
+        </button>
+
+        <div class="header">
+            <input type="text" id="city-input" placeholder="Введите город..." autocomplete="off">
+            <button id="search-button">Поиск</button>
+            <button id="current-location-button" title="Погода по текущему местоположению">📍</button>
+        </div>
+
+        <div class="saved-cities-container" id="saved-cities-container">
+            </div>
+
+        <div class="unit-toggle">
+            <input type="radio" id="celsius" name="unit" value="metric" checked>
+            <label for="celsius">°C</label>
+            <input type="radio" id="fahrenheit" name="unit" value="imperial">
+            <label for="fahrenheit">°F</label>
+        </div>
+
+        <div class="loader" id="loader">
+            <div class="spinner"></div>
+        </div>
+
+        <div class="main-info">
+            <h2 id="city-name">Город</h2>
+            <div class="temperature">
+                <span id="temp-value">--</span>°C
+            </div>
+            <div class="description">
+                <span id="weather-description">Загрузка...</span>
+                <img id="weather-icon" src="" alt="Иконка погоды">
+            </div>
+            <div class="last-updated" id="last-updated">Последнее обновление: --:--</div>
+        </div>
+
+        <div class="hourly-forecast-section">
+            <h3>Почасовой прогноз</h3>
+            <div class="hourly-forecast-container" id="hourly-forecast-container">
+                </div>
+        </div>
+
+        <div class="details-info">
+            <div class="detail-item">
+                <div class="label">Ощущается как:</div>
+                <div id="feels-like-value">--°C</div>
+            </div>
+            <div class="detail-item">
+                <div class="label">Влажность:</div>
+                <div id="humidity-value">--%</div>
+            </div>
+            <div class="detail-item">
+                <div class="label">Скорость ветра:</div>
+                <div id="wind-speed-value">-- м/с</div>
+            </div>
+            <div class="detail-item">
+                <div class="label">Давление:</div>
+                <div id="pressure-value">-- гПа</div>
+            </div>
+             <div class="detail-item">
+                <div class="label">Восход:</div>
+                <div id="sunrise-time">--:--</div>
+            </div>
+            <div class="detail-item">
+                <div class="label">Закат:</div>
+                <div id="sunset-time">--:--</div>
+            </div>
+            <div class="detail-item">
+                <div class="label">УФ-индекс:</div>
+                <div id="uv-index-value">--</div>
+            </div>
+            <div class="detail-item">
+                <div class="label">Видимость:</div>
+                <div id="visibility-value">-- км</div>
+            </div>
+        </div>
+
+        <div class="weekly-forecast">
+            <h3>Прогноз на 5 дней</h3>
+            <div class="forecast-container" id="forecast-container">
+                </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
